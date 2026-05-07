@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadhguru Gems — Human Intelligence as 16 Parts</title>
+  <style>
+    :root {
+      --bg: #0e1014;
+      --bg-soft: #151922;
+      --card: #1b202b;
+      --card-strong: #202737;
+      --text: #f4efe6;
+      --muted: #b8ad9f;
+      --line: rgba(244, 239, 230, 0.14);
+      --gold: #d8b56d;
+      --gold-soft: rgba(216, 181, 109, 0.16);
+      --blue: #8eb8ff;
+      --rose: #ff9fae;
+      --green: #9fe3bd;
+      --violet: #c9a7ff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(216, 181, 109, 0.18), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(142, 184, 255, 0.12), transparent 30%),
+        linear-gradient(135deg, #0e1014 0%, #121722 50%, #0d0f13 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page-shell {
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      align-items: center;
+      padding: 72px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 24px var(--gold);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin: 22px 0 18px;
+      font-size: clamp(3rem, 8vw, 7.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(216, 181, 109, 0.5);
+      background: rgba(216, 181, 109, 0.08);
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: #17130a;
+      border-color: transparent;
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+        var(--bg-soft);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 28px;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto auto -22%;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(216, 181, 109, 0.14);
+      filter: blur(18px);
+    }
+
+    .mandala {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .mandala-card {
+      display: grid;
+      align-content: space-between;
+      min-height: 212px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(14, 16, 20, 0.52);
+      backdrop-filter: blur(16px);
+    }
+
+    .mandala-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .mandala-card span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .mandala-card em {
+      color: var(--gold);
+      font-style: normal;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 10px 0 14px;
+      font-size: clamp(2rem, 5vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .source-note {
+      padding: 20px;
+      border: 1px solid rgba(216, 181, 109, 0.28);
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      color: #eadcc0;
+    }
+
+    .source-note strong {
+      color: var(--text);
+    }
+
+    .four-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .category-card {
+      position: relative;
+      min-height: 340px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+      overflow: hidden;
+    }
+
+    .category-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 20px 20px auto;
+      width: 78px;
+      height: 78px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      opacity: 0.22;
+    }
+
+    .category-card h3 {
+      margin-bottom: 4px;
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+    }
+
+    .category-card .sanskrit {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+
+    .category-card p {
+      color: var(--muted);
+    }
+
+    .category-card .verb {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .category-card.buddhi {
+      color: var(--blue);
+    }
+
+    .category-card.ahankara {
+      color: var(--rose);
+    }
+
+    .category-card.manas {
+      color: var(--green);
+    }
+
+    .category-card.chitta {
+      color: var(--violet);
+    }
+
+    .flow-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .flow-card,
+    .quote-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .flow-card {
+      padding: 28px;
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .flow-step strong {
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    .flow-step span {
+      color: var(--muted);
+    }
+
+    .quote-card {
+      display: grid;
+      align-content: center;
+      padding: 30px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(216, 181, 109, 0.16), transparent 30%),
+        var(--card-strong);
+    }
+
+    .quote-card blockquote {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+    }
+
+    .quote-card p {
+      margin-top: 18px;
+      color: var(--muted);
+    }
+
+    .mandala-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 26px;
+    }
+
+    .filter-button {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .filter-button:hover,
+    .filter-button.is-active {
+      transform: translateY(-1px);
+      border-color: rgba(216, 181, 109, 0.5);
+      background: var(--gold-soft);
+    }
+
+    .sixteen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .aspect-card {
+      min-height: 210px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+      transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease;
+    }
+
+    .aspect-card.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .aspect-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(216, 181, 109, 0.45);
+    }
+
+    .aspect-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .aspect-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .aspect-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .reflection {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(216, 181, 109, 0.14), rgba(142, 184, 255, 0.08)),
+        var(--bg-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .reflection p {
+      max-width: 890px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .reflection .final-line {
+      color: var(--text);
+      font-size: clamp(1.7rem, 4vw, 3.8rem);
+      line-height: 1.02;
+      letter-spacing: -0.06em;
+    }
+
+    footer {
+      padding: 40px 0 64px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .flow-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        min-height: auto;
+      }
+
+      .four-grid,
+      .sixteen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        width: min(100% - 22px, var(--max-width));
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 40px;
+      }
+
+      .mandala,
+      .four-grid,
+      .sixteen-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-step {
+        grid-template-columns: 1fr;
+      }
+
+      .reflection {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero page-shell">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Sadhguru Gems Archive</div>
+          <h1>The Fourfold Intelligence</h1>
+          <p class="hero-copy">
+            A contemplative webpage distilling the transcript's teaching on human intelligence as sixteen parts, simplified into four master categories: Buddhi, Ahankara, Manas, and Chitta.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#four-categories">Explore the 4 categories</a>
+            <a class="button" href="#sixteen-mandala">View the 16-fold mandala</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Fourfold intelligence mandala">
+          <div class="mandala">
+            <div class="mandala-card">
+              <div>
+                <strong>Buddhi</strong>
+                <span>The faculty that cuts, distinguishes, analyzes, and decides.</span>
+              </div>
+              <em>Discerns</em>
+            </div>
+            <div class="mandala-card">
+              <div>
+                <strong>Ahankara</strong>
+                <span>The identity-maker that gives intellect its direction and bias.</span>
+              </div>
+              <em>Identifies</em>
+            </div>
+            <div class="mandala-card">
+              <div>
+                <strong>Manas</strong>
+                <span>The silo of memory, impression, conditioning, and inherited pattern.</span>
+              </div>
+              <em>Stores</em>
+            </div>
+            <div class="mandala-card">
+              <div>
+                <strong>Chitta</strong>
+                <span>Intelligence untouched by memory; awareness beyond boundary.</span>
+              </div>
+              <em>Illumines</em>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="page-shell" aria-labelledby="source-framing">
+      <div class="source-note" id="source-framing">
+        <strong>Framing note:</strong> The transcript clearly names the four categories and says the sixteen parts are simplified into these four. It does not list all sixteen individually. The sixteen-fold mandala below is therefore an interpretive documentation layer, designed to make the teaching usable and memorable without pretending to be a verbatim enumeration.
+      </div>
+    </section>
+
+    <section class="page-shell" id="four-categories" aria-labelledby="four-categories-title">
+      <div class="section-heading">
+        <div class="section-kicker">The master categories</div>
+        <h2 id="four-categories-title">Four ways intelligence moves through a human being</h2>
+        <p class="lead">
+          In this view, intelligence is not one flat function called thinking. It is an inner architecture: one part cuts, one part claims, one part stores, and one part knows beyond memory.
+        </p>
+      </div>
+
+      <div class="four-grid">
+        <article class="category-card buddhi">
+          <div class="sanskrit">Buddhi</div>
+          <h3>Intellect</h3>
+          <p>
+            Buddhi is the discriminating faculty. It compares, separates, measures, and decides. It is necessary for survival and science, but incomplete when used as the only way of knowing.
+          </p>
+          <div class="verb">Cuts</div>
+        </article>
+
+        <article class="category-card ahankara">
+          <div class="sanskrit">Ahankara</div>
+          <h3>Identity</h3>
+          <p>
+            Ahankara is the structure of “I am this.” Once identity is fixed, the intellect begins to serve that identity: nation, religion, gender, tribe, role, ideology, or personal story.
+          </p>
+          <div class="verb">Claims</div>
+        </article>
+
+        <article class="category-card manas">
+          <div class="sanskrit">Manas</div>
+          <h3>Memory</h3>
+          <p>
+            Manas is the memory field. It contains not only conscious recollection, but patterns held in body, biology, evolution, culture, emotion, and accumulated impression.
+          </p>
+          <div class="verb">Stores</div>
+        </article>
+
+        <article class="category-card chitta">
+          <div class="sanskrit">Chitta</div>
+          <h3>Consciousness</h3>
+          <p>
+            Chitta is intelligence unsullied by memory. Where memory creates boundary, chitta points toward knowing that is not confined by personal accumulation.
+          </p>
+          <div class="verb">Knows</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-shell" aria-labelledby="synergy-title">
+      <div class="flow-panel">
+        <article class="flow-card">
+          <div class="section-kicker">Synergy</div>
+          <h2 id="synergy-title">How the system behaves</h2>
+          <p class="lead">
+            Ordinary human functioning often moves from stored memory to identity, then from identity to intellect, then from intellect into action.
+          </p>
+
+          <div class="flow-steps" aria-label="Human intelligence flow">
+            <div class="flow-step">
+              <strong>Manas</strong>
+              <span>Memory offers the stored patterns, impressions, and tendencies.</span>
+            </div>
+            <div class="flow-step">
+              <strong>Ahankara</strong>
+              <span>Identity selects what matters and says, “this is me.”</span>
+            </div>
+            <div class="flow-step">
+              <strong>Buddhi</strong>
+              <span>Intellect analyzes and defends the chosen position.</span>
+            </div>
+            <div class="flow-step">
+              <strong>Action</strong>
+              <span>Life is lived through that memory-identity-intellect loop.</span>
+            </div>
+            <div class="flow-step">
+              <strong>Chitta</strong>
+              <span>Consciousness can illumine the loop, creating distance and freedom.</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="quote-card">
+          <blockquote>
+            Buddhi cuts. Ahankara claims. Manas stores. Chitta knows.
+          </blockquote>
+          <p>
+            The tragedy is not lack of intelligence. It is intelligence trapped inside memory and narrow identity.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-shell" id="sixteen-mandala" aria-labelledby="sixteen-title">
+      <div class="section-heading">
+        <div class="section-kicker">Interpretive mandala</div>
+        <h2 id="sixteen-title">A 16-fold documentation map</h2>
+        <p class="lead">
+          This mandala turns the four categories into sixteen contemplative handles. It is designed for study, reflection, and documentation of the “gem,” not as a verbatim list from the transcript.
+        </p>
+      </div>
+
+      <div class="mandala-controls" aria-label="Filter mandala cards">
+        <button class="filter-button is-active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="buddhi">Buddhi</button>
+        <button class="filter-button" type="button" data-filter="ahankara">Ahankara</button>
+        <button class="filter-button" type="button" data-filter="manas">Manas</button>
+        <button class="filter-button" type="button" data-filter="chitta">Chitta</button>
+      </div>
+
+      <div class="sixteen-grid">
+        <article class="aspect-card" data-category="buddhi">
+          <div class="aspect-number">01</div>
+          <h3>Discernment</h3>
+          <p>The ability to distinguish one thing from another without collapsing everything into confusion.</p>
+        </article>
+        <article class="aspect-card" data-category="buddhi">
+          <div class="aspect-number">02</div>
+          <h3>Analysis</h3>
+          <p>The capacity to cut reality into parts, inspect them, compare them, and build understanding through detail.</p>
+        </article>
+        <article class="aspect-card" data-category="buddhi">
+          <div class="aspect-number">03</div>
+          <h3>Decision</h3>
+          <p>The movement from perception into choice: this path, not that path; this action, not that action.</p>
+        </article>
+        <article class="aspect-card" data-category="buddhi">
+          <div class="aspect-number">04</div>
+          <h3>Direction</h3>
+          <p>The ability to orient intelligence toward a purpose rather than scatter it in every possible direction.</p>
+        </article>
+
+        <article class="aspect-card" data-category="ahankara">
+          <div class="aspect-number">05</div>
+          <h3>Self-sense</h3>
+          <p>The basic feeling of “I,” from which personal story and psychological location begin.</p>
+        </article>
+        <article class="aspect-card" data-category="ahankara">
+          <div class="aspect-number">06</div>
+          <h3>Boundary</h3>
+          <p>The line that says this is me, this is not me; this belongs to me, this does not.</p>
+        </article>
+        <article class="aspect-card" data-category="ahankara">
+          <div class="aspect-number">07</div>
+          <h3>Belonging</h3>
+          <p>The identity of family, culture, nation, faith, role, profession, movement, or tribe.</p>
+        </article>
+        <article class="aspect-card" data-category="ahankara">
+          <div class="aspect-number">08</div>
+          <h3>Positioning</h3>
+          <p>The inner posture from which one interprets life: superior, wounded, responsible, threatened, chosen, separate.</p>
+        </article>
+
+        <article class="aspect-card" data-category="manas">
+          <div class="aspect-number">09</div>
+          <h3>Impression</h3>
+          <p>The first registration of experience before it becomes story, preference, fear, or reaction.</p>
+        </article>
+        <article class="aspect-card" data-category="manas">
+          <div class="aspect-number">10</div>
+          <h3>Storage</h3>
+          <p>The holding of patterns in body and mind, including what is remembered and what silently conditions response.</p>
+        </article>
+        <article class="aspect-card" data-category="manas">
+          <div class="aspect-number">11</div>
+          <h3>Association</h3>
+          <p>The linking of memory with emotion, image, smell, place, person, belief, fear, and expectation.</p>
+        </article>
+        <article class="aspect-card" data-category="manas">
+          <div class="aspect-number">12</div>
+          <h3>Conditioning</h3>
+          <p>The way stored memory quietly shapes perception, posture, behavior, and the sense of what is possible.</p>
+        </article>
+
+        <article class="aspect-card" data-category="chitta">
+          <div class="aspect-number">13</div>
+          <h3>Presence</h3>
+          <p>Simple aware being before thought becomes commentary and before memory becomes identity.</p>
+        </article>
+        <article class="aspect-card" data-category="chitta">
+          <div class="aspect-number">14</div>
+          <h3>Clarity</h3>
+          <p>Seeing without the usual distortion of accumulated fear, preference, hurt, and projection.</p>
+        </article>
+        <article class="aspect-card" data-category="chitta">
+          <div class="aspect-number">15</div>
+          <h3>Direct Knowing</h3>
+          <p>Intelligence that is not merely assembled by analysis, but perceived as a whole.</p>
+        </article>
+        <article class="aspect-card" data-category="chitta">
+          <div class="aspect-number">16</div>
+          <h3>Boundarylessness</h3>
+          <p>Awareness beyond the personal bubble of memory, where “my consciousness” and “your consciousness” become inadequate language.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-shell" aria-labelledby="closing-title">
+      <article class="reflection">
+        <div class="section-kicker">Closing reflection</div>
+        <h2 class="final-line" id="closing-title">Freedom begins when intelligence is no longer imprisoned by memory.</h2>
+        <p>
+          Human life becomes repetitive when memory selects identity, identity directs intellect, and intellect defends the boundary. The possibility of yoga is not the destruction of memory or intellect, but distance from them. With distance, they become tools. Without distance, they become the cage.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-shell">
+      <p>
+        Sadhguru Gems documentation page. Interpretive study page based on a user-provided video transcript discussing anesthesia, wakefulness, memory, identity, intelligence, and consciousness.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const aspectCards = document.querySelectorAll(".aspect-card");
+
+    function setActiveFilter(filterValue) {
+      filterButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.filter === filterValue);
+      });
+
+      aspectCards.forEach((card) => {
+        const shouldDim = filterValue !== "all" && card.dataset.category !== filterValue;
+        card.classList.toggle("is-dimmed", shouldDim);
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setActiveFilter(button.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>
